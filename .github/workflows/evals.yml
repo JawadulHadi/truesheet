@@ -1,0 +1,38 @@
+name: evals
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: The oracle must score 100%
+        run: python -m evals.run --agent oracle --fail-on-regression
+
+      - name: The bad agent must fail
+        run: |
+          if python -m evals.run --agent sloppy --no-write --quiet; then
+            echo "::error::the deliberately broken agent passed; the scorers are not biting"
+            exit 1
+          fi
+          echo "sloppy failed as expected"
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: evals/reports/
+          if-no-files-found: ignore

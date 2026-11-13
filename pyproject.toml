@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shiftvoice"
+version = "0.1.0"
+description = "A voice timesheet agent whose write path is validated by code, not by a prompt."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+agent = [
+  "google-genai>=1.0",
+]
+voice = [
+  "livekit-agents>=1.0",
+  "livekit-plugins-deepgram>=1.0",
+  "livekit-plugins-cartesia>=1.0",
+  "livekit-plugins-google>=1.0",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

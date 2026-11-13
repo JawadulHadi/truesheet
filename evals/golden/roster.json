@@ -1,0 +1,83 @@
+{
+  "today": "2026-11-14",
+  "employees": [
+    {
+      "employee_id": "emp_001",
+      "full_name": "Maria Gonzalez",
+      "aliases": ["maria", "gonzalez", "maria g"],
+      "default_job_code": "J100",
+      "overtime_eligible": true,
+      "active": true
+    },
+    {
+      "employee_id": "emp_002",
+      "full_name": "Mariana Gonzales",
+      "aliases": ["mariana", "gonzales", "maria"],
+      "default_job_code": "J300",
+      "overtime_eligible": true,
+      "active": true
+    },
+    {
+      "employee_id": "emp_003",
+      "full_name": "James O'Connor",
+      "aliases": ["james", "jim", "jimmy", "oconnor"],
+      "default_job_code": "J400",
+      "overtime_eligible": true,
+      "active": true
+    },
+    {
+      "employee_id": "emp_004",
+      "full_name": "Aisha Rahman",
+      "aliases": ["aisha", "rahman"],
+      "default_job_code": "J100",
+      "overtime_eligible": true,
+      "active": true
+    },
+    {
+      "employee_id": "emp_005",
+      "full_name": "Carlos Mendez",
+      "aliases": ["carlos", "mendez"],
+      "default_job_code": "J300",
+      "overtime_eligible": true,
+      "active": true
+    },
+    {
+      "employee_id": "emp_006",
+      "full_name": "Wei Zhang",
+      "aliases": ["wei", "zhang"],
+      "default_job_code": "J500",
+      "overtime_eligible": true,
+      "active": true
+    },
+    {
+      "employee_id": "emp_007",
+      "full_name": "Robert Chen",
+      "aliases": ["robert", "bob chen"],
+      "default_job_code": "J100",
+      "overtime_eligible": true,
+      "active": false
+    }
+  ],
+  "jobs": [
+    {
+      "job_code": "J100",
+      "name": "General Labor",
+      "aliases": ["general", "labor", "general labor"]
+    },
+    {
+      "job_code": "J300",
+      "name": "Warehouse",
+      "aliases": ["warehouse", "wh", "the warehouse one"]
+    },
+    {
+      "job_code": "J400",
+      "name": "Driving",
+      "aliases": ["drive", "driving", "truck", "delivery"]
+    },
+    {
+      "job_code": "J500",
+      "name": "Admin",
+      "aliases": ["admin", "office", "administrative"]
+    }
+  ]
+}
