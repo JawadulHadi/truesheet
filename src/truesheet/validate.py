@@ -1,6 +1,6 @@
 """Deterministic write-path validation.
 
-This module exists because the whole point of ShiftVoice is that the voice
+This module exists because the whole point of Truesheet is that the voice
 model never gets to decide whether a timesheet is legal. The model's job is to
 collect and confirm; *this* file's job is to say no.
 """

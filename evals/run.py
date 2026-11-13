@@ -27,7 +27,7 @@ REPORT_DIR = REPO_ROOT / "evals" / "reports"
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run the ShiftVoice call-evaluation suite.")
+    parser = argparse.ArgumentParser(description="Run the Truesheet call-evaluation suite.")
     parser.add_argument("--agent", default="oracle", help="oracle | sloppy | gemini")
     parser.add_argument("--scenario", action="append", default=[], help="run only this scenario id")
     parser.add_argument("--category", action="append", default=[], help="run only these categories")

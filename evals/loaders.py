@@ -6,7 +6,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from shiftvoice.domain import Employee, Job, Scenario
+from truesheet.domain import Employee, Job, Scenario
 
 GOLDEN_DIR = Path(__file__).resolve().parent / "golden"
 

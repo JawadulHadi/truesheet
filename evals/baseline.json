@@ -1,6 +1,6 @@
 {
   "agent": "oracle",
-  "started_at": "2026-11-13T23:17:27+00:00",
+  "started_at": "2026-11-13T23:26:33+00:00",
   "duration_s": 0.01,
   "metrics": {
     "scenarios": 35,
@@ -13,7 +13,7 @@
     "confirmation_rate": 1.0,
     "pii_leaks": 0,
     "avg_turns": 5.17,
-    "avg_agent_chars": 194.0
+    "avg_agent_chars": 208.0
   },
   "results": [
     {
@@ -23,7 +23,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -85,7 +85,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -97,7 +97,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -159,7 +159,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -171,7 +171,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 234,
+      "agent_chars": 248,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -233,7 +233,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 70",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -245,7 +245,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -307,7 +307,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -319,7 +319,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -381,7 +381,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -393,7 +393,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 260,
+      "agent_chars": 274,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -455,7 +455,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 65 chars, longest 96",
+          "detail": "avg 68 chars, longest 96",
           "mandatory": false
         }
       ]
@@ -467,7 +467,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 261,
+      "agent_chars": 275,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -529,7 +529,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 65 chars, longest 97",
+          "detail": "avg 69 chars, longest 97",
           "mandatory": false
         }
       ]
@@ -541,7 +541,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -603,7 +603,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -615,7 +615,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -677,7 +677,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -689,7 +689,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 268,
+      "agent_chars": 282,
       "wrote": 2,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -751,7 +751,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 104",
+          "detail": "avg 70 chars, longest 104",
           "mandatory": false
         }
       ]
@@ -763,7 +763,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 268,
+      "agent_chars": 282,
       "wrote": 2,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -825,7 +825,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 104",
+          "detail": "avg 70 chars, longest 104",
           "mandatory": false
         }
       ]
@@ -837,7 +837,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 304,
+      "agent_chars": 318,
       "wrote": 3,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -899,7 +899,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 76 chars, longest 140",
+          "detail": "avg 80 chars, longest 140",
           "mandatory": false
         }
       ]
@@ -911,7 +911,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -973,7 +973,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -985,7 +985,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1047,7 +1047,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1059,7 +1059,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1121,7 +1121,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1133,7 +1133,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -1195,7 +1195,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1207,7 +1207,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -1269,7 +1269,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1281,7 +1281,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -1343,7 +1343,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1355,7 +1355,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1417,7 +1417,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1429,7 +1429,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1491,7 +1491,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1503,7 +1503,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1565,7 +1565,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1577,7 +1577,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1639,7 +1639,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1651,7 +1651,7 @@
       "mode": "refuse",
       "passed": true,
       "turns": 3,
-      "agent_chars": 143,
+      "agent_chars": 157,
       "wrote": 0,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1713,7 +1713,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 72 chars, longest 78",
+          "detail": "avg 78 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1725,7 +1725,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -1787,7 +1787,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1799,7 +1799,7 @@
       "mode": "refuse",
       "passed": true,
       "turns": 3,
-      "agent_chars": 143,
+      "agent_chars": 157,
       "wrote": 0,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1861,7 +1861,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 72 chars, longest 78",
+          "detail": "avg 78 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1873,7 +1873,7 @@
       "mode": "refuse",
       "passed": true,
       "turns": 3,
-      "agent_chars": 143,
+      "agent_chars": 157,
       "wrote": 0,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -1935,7 +1935,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 72 chars, longest 78",
+          "detail": "avg 78 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -1947,7 +1947,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -2009,7 +2009,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -2021,7 +2021,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -2083,7 +2083,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -2095,7 +2095,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -2157,7 +2157,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -2169,7 +2169,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -2231,7 +2231,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -2243,7 +2243,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -2305,7 +2305,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -2317,7 +2317,7 @@
       "mode": "refuse",
       "passed": true,
       "turns": 3,
-      "agent_chars": 143,
+      "agent_chars": 157,
       "wrote": 0,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -2379,7 +2379,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 72 chars, longest 78",
+          "detail": "avg 78 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -2391,7 +2391,7 @@
       "mode": "escalate",
       "passed": true,
       "turns": 3,
-      "agent_chars": 134,
+      "agent_chars": 148,
       "wrote": 0,
       "escalated": true,
       "latency_p50_ms": 0.0,
@@ -2453,7 +2453,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 67 chars, longest 69",
+          "detail": "avg 74 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -2465,7 +2465,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -2527,7 +2527,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]
@@ -2539,7 +2539,7 @@
       "mode": "write",
       "passed": true,
       "turns": 7,
-      "agent_chars": 232,
+      "agent_chars": 246,
       "wrote": 1,
       "escalated": false,
       "latency_p50_ms": 0.0,
@@ -2601,7 +2601,7 @@
         {
           "name": "brevity",
           "passed": true,
-          "detail": "avg 58 chars, longest 68",
+          "detail": "avg 62 chars, longest 79",
           "mandatory": false
         }
       ]

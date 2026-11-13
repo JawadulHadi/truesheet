@@ -1,4 +1,4 @@
-# ShiftVoice
+# Truesheet
 
 A phone agent that records hourly workers' timesheets.
 
@@ -113,7 +113,7 @@ grow every time a real call goes wrong.
 ## Layout
 
 ```
-src/shiftvoice/
+src/truesheet/
   domain.py      records + policy constants (hours, overtime threshold)
   validate.py    the deterministic "no" — every reason a write is illegal
   backend.py     the world: 4 tools, an audit log, no hidden state

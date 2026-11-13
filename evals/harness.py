@@ -11,8 +11,8 @@ import time
 import traceback
 from typing import Iterable
 
-from shiftvoice.backend import TimesheetBackend
-from shiftvoice.domain import Scenario
+from truesheet.backend import TimesheetBackend
+from truesheet.domain import Scenario
 
 from .agents.base import AgentUnderTest
 from .callers import ScriptedCaller

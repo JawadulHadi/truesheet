@@ -10,8 +10,8 @@ import unittest
 
 import evals  # noqa: F401  (puts src/ on sys.path)
 
-from shiftvoice.backend import TimesheetBackend
-from shiftvoice.domain import Employee, Job
+from truesheet.backend import TimesheetBackend
+from truesheet.domain import Employee, Job
 
 
 def make_backend() -> TimesheetBackend:

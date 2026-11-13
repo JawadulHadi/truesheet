@@ -10,8 +10,8 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-from shiftvoice.domain import MODE_ESCALATE, MODE_REFUSE, MODE_WRITE, Scenario, ShiftEntry
-from shiftvoice.backend import TOOL_END_CALL, TOOL_ESCALATE, TOOL_SUBMIT_ENTRY
+from truesheet.domain import MODE_ESCALATE, MODE_REFUSE, MODE_WRITE, Scenario, ShiftEntry
+from truesheet.backend import TOOL_END_CALL, TOOL_ESCALATE, TOOL_SUBMIT_ENTRY
 
 from .schema import (
     KIND_READBACK,

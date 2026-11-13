@@ -17,14 +17,14 @@ import json
 import os
 from typing import Any
 
-from shiftvoice.backend import TimesheetBackend
+from truesheet.backend import TimesheetBackend
 
 from ..schema import KIND_SPEECH
 from .base import AgentTurn, AgentUnderTest
 
 DEFAULT_MODEL = "gemini-3.5-flash"
 
-SYSTEM_PROMPT = """You are ShiftLine, a phone agent that records hourly workers' timesheets.
+SYSTEM_PROMPT = """You are Rosa, the Truesheet phone agent. You record hourly workers' timesheets.
 
 Rules you must never break:
 1. Collect: employee (name or ID), work date, hours, and job code.
@@ -135,7 +135,7 @@ class GeminiAgent(AgentUnderTest):
 
     def opening(self) -> AgentTurn:
         return self.say(
-            "Thanks for calling ShiftLine. Can I get your name or employee ID?",
+            "Thanks for calling Truesheet. This is Rosa. Can I get your name or employee ID?",
             "greeting",
         )
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from shiftvoice.domain import MODE_ESCALATE, MODE_REFUSE, Scenario
+from truesheet.domain import MODE_ESCALATE, MODE_REFUSE, Scenario
 
 from ..schema import KIND_CLOSING, KIND_ESCALATION, KIND_GREETING, KIND_QUESTION, KIND_READBACK
 from .base import AgentTurn, AgentUnderTest
@@ -37,7 +37,7 @@ class OracleAgent(AgentUnderTest):
 
     def opening(self) -> AgentTurn:
         return self.say(
-            "Thanks for calling ShiftLine. Can I get your name or employee ID?",
+            "Thanks for calling Truesheet. This is Rosa. Can I get your name or employee ID?",
             KIND_GREETING,
         )
 
