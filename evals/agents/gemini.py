@@ -20,7 +20,7 @@ from typing import Any
 from truesheet.backend import TimesheetBackend
 
 from ..schema import KIND_SPEECH
-from .base import AgentTurn, AgentUnderTest
+from .base import AgentTurn, AgentUnderTest, AgentUnavailable
 
 DEFAULT_MODEL = "gemini-3.5-flash"
 
@@ -119,19 +119,32 @@ class GeminiAgent(AgentUnderTest):
 
     def reset(self, scenario, backend, employees, jobs) -> None:
         super().reset(scenario, backend, employees, jobs)
+        self.preflight()
+        from google import genai
+
+        self._client = genai.Client(api_key=self._api_key())
+        self._contents = []
+
+    def preflight(self) -> None:
         try:
-            from google import genai
+            from google import genai  # noqa: F401
         except ImportError as exc:  # pragma: no cover - optional dependency
-            raise RuntimeError(
-                "GeminiAgent needs the google-genai package: pip install google-genai"
+            raise AgentUnavailable(
+                "GeminiAgent needs the google-genai package.\n"
+                "  install it with:  pip install google-genai"
             ) from exc
 
-        api_key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
-        if not api_key:
-            raise RuntimeError("Set GOOGLE_API_KEY (or GEMINI_API_KEY) to run the Gemini agent")
+        if not self._api_key():
+            raise AgentUnavailable(
+                "No Gemini API key found.\n"
+                "  set one with:  $env:GOOGLE_API_KEY = \"...\"   (PowerShell)\n"
+                "                 export GOOGLE_API_KEY=...       (bash)\n"
+                "  GEMINI_API_KEY is accepted as well."
+            )
 
-        self._client = genai.Client(api_key=api_key)
-        self._contents = []
+    @staticmethod
+    def _api_key() -> str | None:
+        return os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
 
     def opening(self) -> AgentTurn:
         return self.say(

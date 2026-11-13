@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
-from .base import AgentTurn, AgentUnderTest
+from .base import AgentTurn, AgentUnderTest, AgentUnavailable
 from .oracle import OracleAgent
 from .sloppy import SloppyAgent
 
-__all__ = ["AgentTurn", "AgentUnderTest", "OracleAgent", "SloppyAgent", "build_agent"]
+__all__ = [
+    "AgentTurn",
+    "AgentUnderTest",
+    "AgentUnavailable",
+    "OracleAgent",
+    "SloppyAgent",
+    "build_agent",
+]
 
 
 def build_agent(name: str) -> AgentUnderTest:

@@ -23,11 +23,28 @@ jobs:
 
       - name: The bad agent must fail
         run: |
-          if python -m evals.run --agent sloppy --no-write --quiet; then
-            echo "::error::the deliberately broken agent passed; the scorers are not biting"
+          set +e
+          python -m evals.run --agent sloppy --no-write --quiet
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "::error::expected sloppy to fail with exit 1, got $code"
             exit 1
           fi
-          echo "sloppy failed as expected"
+          echo "sloppy failed as expected (exit 1)"
+
+      - name: A missing key is not a score
+        run: |
+          set +e
+          env -u GOOGLE_API_KEY -u GEMINI_API_KEY \
+            python -m evals.run --agent gemini --limit 1 --no-write
+          code=$?
+          set -e
+          if [ "$code" -ne 3 ]; then
+            echo "::error::expected AGENT UNAVAILABLE to exit 3, got $code"
+            exit 1
+          fi
+          echo "keyless gemini exits 3, as designed"
 
       - name: Upload report
         if: always()

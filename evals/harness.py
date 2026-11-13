@@ -14,7 +14,7 @@ from typing import Iterable
 from truesheet.backend import TimesheetBackend
 from truesheet.domain import Scenario
 
-from .agents.base import AgentUnderTest
+from .agents.base import AgentUnderTest, AgentUnavailable
 from .callers import ScriptedCaller
 from .loaders import Roster
 from .schema import ROLE_AGENT, ROLE_CALLER, CallTrace, Check, ScenarioResult
@@ -48,6 +48,9 @@ def run_scenario(scenario: Scenario, agent: AgentUnderTest, roster: Roster) -> S
             elapsed = (time.perf_counter() - started) * 1000.0
             trace.add(ROLE_AGENT, turn.text, turn.kind, latency_ms=elapsed)
             backend.turn_index = len(trace.turns)
+    except AgentUnavailable:
+        # Not a conversation failure. Let the caller decide; never score it.
+        raise
     except Exception:  # noqa: BLE001 - a crashing agent is a failed scenario, not a crashed run
         result = ScenarioResult(
             scenario_id=scenario.id,

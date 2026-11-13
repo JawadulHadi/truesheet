@@ -5,7 +5,12 @@
     python -m evals.run --agent gemini --limit 5
     python -m evals.run --agent oracle --baseline evals/baseline.json --fail-on-regression
 
-Exit code 0 means every mandatory check passed. Anything else is a red build.
+Exit codes:
+    0  every mandatory check passed
+    1  at least one scenario failed, or a regression was detected
+    2  bad arguments, unknown scenario id, or unbuildable agent
+    3  the agent could not run at all (missing package, key, or network)
+       No scenarios were scored. Never read this as a poor agent score.
 """
 
 from __future__ import annotations
@@ -17,6 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .agents import build_agent
+from .agents.base import AgentUnavailable
 from .harness import run_scenario
 from .loaders import GOLDEN_DIR, load_roster, load_scenarios
 from .report import build_metrics, compare_to_baseline, load_baseline, write_reports
@@ -84,12 +90,26 @@ def main(argv: list[str] | None = None) -> int:
         print(f"could not build agent {args.agent!r}: {exc}", file=sys.stderr)
         return 2
 
+    try:
+        agent.preflight()
+    except AgentUnavailable as exc:
+        print_unavailable(args.agent, exc, len(scenarios))
+        return 3
+
     started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     started = time.perf_counter()
     results = []
 
     for scenario in scenarios:
-        result = run_scenario(scenario, agent, roster)
+        try:
+            result = run_scenario(scenario, agent, roster)
+        except AgentUnavailable as exc:
+            # Went away mid-run (revoked key, dropped network). Still not a score.
+            print(f"\nstopped at {scenario.id}: the agent became unavailable", file=sys.stderr)
+            print_unavailable(args.agent, exc, len(scenarios))
+            if results and not args.no_write:
+                _write_partial(results, agent, started_at, started, args)
+            return 3
         results.append(result)
         if not args.quiet:
             status = "PASS" if result.passed else "FAIL"
@@ -138,6 +158,45 @@ def main(argv: list[str] | None = None) -> int:
             exit_code = 1
 
     return exit_code
+
+
+def _write_partial(results, agent, started_at: str, started: float, args) -> None:
+    """Persist whatever finished before the agent went away. Never silently lost."""
+    report = RunReport(
+        agent=agent.name,
+        started_at=started_at,
+        duration_s=time.perf_counter() - started,
+        results=results,
+        metrics=build_metrics(results),
+    )
+    try:
+        json_path, md_path = write_reports(
+            report,
+            out_dir=REPORT_DIR,
+            json_path=args.json,
+            md_path=args.md,
+            baseline=None,
+        )
+    except Exception as exc:  # noqa: BLE001 - losing a partial report must not mask exit 3
+        print(f"could not save partial report: {exc}", file=sys.stderr)
+        return
+    print(f"partial report saved: {json_path}", file=sys.stderr)
+
+
+def print_unavailable(agent_name: str, exc: Exception, scenario_count: int) -> None:
+    print("", file=sys.stderr)
+    print("=" * 68, file=sys.stderr)
+    print(f"AGENT UNAVAILABLE: {agent_name}", file=sys.stderr)
+    print("=" * 68, file=sys.stderr)
+    print(f"{exc}", file=sys.stderr)
+    print("", file=sys.stderr)
+    noun = "scenario was" if scenario_count == 1 else "scenarios were"
+    print(
+        f"No scenarios were run and no scores were recorded ({scenario_count} {noun} queued).",
+        file=sys.stderr,
+    )
+    print("This is a setup problem, not a result about the agent.", file=sys.stderr)
+    print("", file=sys.stderr)
 
 
 def print_summary(report: RunReport, quiet: bool) -> None:

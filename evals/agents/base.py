@@ -22,12 +22,29 @@ class AgentTurn:
     kind: str = KIND_SPEECH
 
 
+class AgentUnavailable(RuntimeError):
+    """The agent cannot run here (missing package, key, or network).
+
+    This is deliberately *not* a failed scenario. A missing API key says nothing
+    about conversation quality, and reporting it as "0 of 35 passed" invites
+    exactly the wrong conclusion. The harness lets this propagate and the CLI
+    exits with its own code so a red build is never confused with a bad agent.
+    """
+
+
 class AgentUnderTest:
     """Base class. Subclasses implement `opening` and `respond`."""
 
     name: str = "unnamed"
     # Rough cost model, filled in by agents that actually spend money.
     usd_per_call: float = 0.0
+
+    def preflight(self) -> None:
+        """Raise AgentUnavailable if this agent cannot run in this environment.
+
+        Checked once, before any scenario runs, so a configuration problem is
+        reported as a configuration problem.
+        """
 
     def reset(
         self,

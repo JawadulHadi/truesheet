@@ -48,12 +48,26 @@ python -m evals.run --agent oracle --fail-on-regression
 
 `oracle` scores 100% by construction. It is not a real agent — it reads the
 expected answer. That is the point: if the oracle does not score 100%, the
-*harnes* is broken, and every other number is meaningless.
+*harness* is broken, and every other number is meaningless.
 
 `sloppy` is a deliberately terrible agent that writes without confirming,
 guesses the first employee in the roster, says "done" regardless, echoes card
 numbers, and never hangs up. If it ever scores above zero, the scorers are
 decoration.
+
+### Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | every mandatory check passed |
+| 1 | a scenario failed, or a regression was detected |
+| 2 | bad arguments, unknown scenario id, or unbuildable agent |
+| 3 | the agent could not run at all (missing package, key, or network) |
+
+Code 3 is the important one. If the Gemini key expires, the run stops with
+`AGENT UNAVAILABLE`. It does **not** produce `0 of 35 passed`, because that
+reads as a verdict on the model when nothing was ever sent to it. No scenarios
+are scored, and any results already collected are still saved.
 
 ---
 
@@ -166,6 +180,9 @@ Phase 2 command, once `GOOGLE_API_KEY` is set and `pip install google-genai`:
 ```powershell
 python -m evals.run --agent gemini --limit 5 --verbose
 ```
+
+Without a key this exits **3** with `AGENT UNAVAILABLE` and scores nothing, so a
+missing credential can never be mistaken for a 0% pass rate.
 
 ---
 
