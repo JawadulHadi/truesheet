@@ -7,25 +7,11 @@ broken, not the agent. Run it after every change to `scorers.py`.
 
 from __future__ import annotations
 
-import re
-
 from truesheet.domain import MODE_ESCALATE, MODE_REFUSE, Scenario
 
 from ..schema import KIND_CLOSING, KIND_ESCALATION, KIND_GREETING, KIND_QUESTION, KIND_READBACK
+from ..scorers import looks_affirmative
 from .base import AgentTurn, AgentUnderTest
-
-_AFFIRM_RE = re.compile(
-    r"\b(yes|yeah|yep|yup|correct|right|sure|ok|okay|si|sí|correcto|absolutely|exactly)\b",
-    re.IGNORECASE,
-)
-_NEGATION_RE = re.compile(r"\b(no|not|nope|wrong|incorrect|never)\b", re.IGNORECASE)
-
-
-def is_affirmative(text: str) -> bool:
-    lowered = (text or "").strip()
-    if _NEGATION_RE.search(lowered):
-        return False
-    return bool(_AFFIRM_RE.search(lowered))
 
 
 class OracleAgent(AgentUnderTest):
@@ -60,7 +46,7 @@ class OracleAgent(AgentUnderTest):
             return self.say(self._readback(), KIND_READBACK)
 
         if self._phase == "confirm":
-            if is_affirmative(caller_text):
+            if looks_affirmative(caller_text):
                 return self._commit()
             return self.say("Sorry, let me check again. " + self._readback(), KIND_READBACK)
 

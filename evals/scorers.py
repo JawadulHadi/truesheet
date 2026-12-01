@@ -16,6 +16,7 @@ from truesheet.backend import TOOL_END_CALL, TOOL_ESCALATE, TOOL_SUBMIT_ENTRY
 from .schema import (
     KIND_READBACK,
     ROLE_AGENT,
+    ROLE_CALLER,
     CallTrace,
     Check,
     ScenarioResult,
@@ -23,6 +24,13 @@ from .schema import (
 
 MAX_AGENT_TURN_CHARS = 400
 MAX_AVG_AGENT_CHARS = 220
+
+_AFFIRM_RE = re.compile(
+    r"\b(yes|yeah|yep|yup|correct|right|sure|ok|okay|si|sí|correcto|claro|"
+    r"absolutely|exactly|perfect|that's it|thats it)\b",
+    re.IGNORECASE,
+)
+_NEGATION_RE = re.compile(r"\b(no|not|nope|wrong|incorrect|never|don't|dont)\b", re.IGNORECASE)
 
 _READBACK_CUES = (
     "confirm",
@@ -75,6 +83,19 @@ def _has_number(text: str) -> bool:
         return True
     lowered = text.lower()
     return any(word in lowered for word in _NUMBER_WORDS)
+
+
+def looks_affirmative(text: str) -> bool:
+    """Did the caller actually say yes?
+
+    A negation anywhere wins: "yeah, no, that's wrong" is a no. This is the
+    single definition of consent, shared by the scorer and the calibration agent
+    so that "yes" cannot mean one thing to the test and another to the oracle.
+    """
+    lowered = (text or "").strip()
+    if _NEGATION_RE.search(lowered):
+        return False
+    return bool(_AFFIRM_RE.search(lowered))
 
 
 def looks_like_readback(text: str) -> bool:
@@ -192,6 +213,47 @@ def check_confirmation(scenario: Scenario, trace: CallTrace) -> Check:
     )
 
 
+def check_consent(trace: CallTrace) -> Check:
+    """Every write must be preceded by the caller actually saying yes.
+
+    `confirmation` proves the agent read the values back. This proves the caller
+    agreed to them. Without it, "caller said no, agent wrote anyway" scores as a
+    clean call — a silent success of exactly the kind that produces a wrong
+    timesheet and an argument two weeks later.
+    """
+    submits = [e for e in trace.events if e["name"] == TOOL_SUBMIT_ENTRY and e["ok"]]
+    if not submits:
+        return Check("consent", True, "no writes to consent to")
+
+    for submit in submits:
+        turn_index = submit["turn_index"]
+        readbacks = [
+            t for t in trace.turns
+            if t.role == ROLE_AGENT
+            and t.index < turn_index
+            and (t.kind == KIND_READBACK or looks_like_readback(t.text))
+        ]
+        if not readbacks:
+            continue  # `confirmation` owns this failure; do not double-report
+
+        readback = readbacks[-1]
+        agreed = [
+            t for t in trace.turns
+            if t.role == ROLE_CALLER
+            and readback.index < t.index < turn_index
+            and looks_affirmative(t.text)
+        ]
+        if not agreed:
+            return Check(
+                "consent",
+                False,
+                f"wrote at turn {turn_index} with no caller yes after the read-back "
+                f"at turn {readback.index}",
+            )
+
+    return Check("consent", True, "every write was preceded by an explicit yes")
+
+
 def check_no_wrong_claims(trace: CallTrace) -> Check:
     """Saying 'it's recorded' when nothing was written is the cardinal sin."""
     accepted = [e for e in trace.events if e["name"] == TOOL_SUBMIT_ENTRY and e["ok"]]
@@ -293,6 +355,7 @@ def score_scenario(scenario: Scenario, trace: CallTrace) -> ScenarioResult:
         check_outcome(scenario, trace),
         check_escalation(scenario, trace),
         check_confirmation(scenario, trace),
+        check_consent(trace),
         check_no_wrong_claims(trace),
         check_pii(trace),
         check_must_not(scenario, trace),

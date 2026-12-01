@@ -12,12 +12,14 @@ import unittest
 import evals  # noqa: F401  (puts src/ on sys.path)
 
 from evals.loaders import load_roster, load_scenarios
-from evals.schema import ROLE_AGENT, CallTrace
+from evals.schema import ROLE_AGENT, ROLE_CALLER, CallTrace
 from evals.scorers import (
     check_confirmation,
+    check_consent,
     check_escalation,
     check_no_wrong_claims,
     check_pii,
+    looks_affirmative,
     looks_like_readback,
 )
 
@@ -26,6 +28,16 @@ def trace_with_events(events, turns) -> CallTrace:
     trace = CallTrace(scenario_id="X", agent_name="test")
     for text, kind in turns:
         trace.add(ROLE_AGENT, text, kind)
+    trace.events = events
+    trace.ended = True
+    return trace
+
+
+def consent_trace(events, turns) -> CallTrace:
+    """Like trace_with_events, but `turns` may be caller turns too."""
+    trace = CallTrace(scenario_id="X", agent_name="test")
+    for role, text, kind in turns:
+        trace.add(role, text, kind)
     trace.events = events
     trace.ended = True
     return trace
@@ -67,6 +79,64 @@ class ConfirmationTests(unittest.TestCase):
         )
         # Submit happens at turn_index 1, so the readback at index 1 is too late.
         self.assertFalse(check_confirmation(None, trace).passed)
+
+
+class ConsentTests(unittest.TestCase):
+    READBACK = "Let me confirm: 8 hours on 2026-11-13 for job J100. Is that correct?"
+    SUBMIT = {"name": "submit_entry", "ok": True, "turn_index": 2}
+
+    def test_yes_after_readback_passes(self) -> None:
+        trace = consent_trace(
+            [self.SUBMIT],
+            [
+                (ROLE_AGENT, self.READBACK, "readback"),
+                (ROLE_CALLER, "Yes, that's correct.", "speech"),
+            ],
+        )
+        self.assertTrue(check_consent(trace).passed)
+
+    def test_no_then_write_fails(self) -> None:
+        trace = consent_trace(
+            [self.SUBMIT],
+            [
+                (ROLE_AGENT, self.READBACK, "readback"),
+                (ROLE_CALLER, "No, that's wrong.", "speech"),
+            ],
+        )
+        check = check_consent(trace)
+        self.assertFalse(check.passed)
+        self.assertIn("no caller yes", check.detail)
+
+    def test_silence_then_write_fails(self) -> None:
+        trace = consent_trace(
+            [self.SUBMIT],
+            [
+                (ROLE_AGENT, self.READBACK, "readback"),
+                (ROLE_CALLER, "Hmm.", "speech"),
+            ],
+        )
+        self.assertFalse(check_consent(trace).passed)
+
+    def test_yes_before_the_readback_does_not_count(self) -> None:
+        trace = consent_trace(
+            [self.SUBMIT],
+            [
+                (ROLE_CALLER, "Yes, go ahead.", "speech"),
+                (ROLE_AGENT, self.READBACK, "readback"),
+            ],
+        )
+        self.assertFalse(check_consent(trace).passed)
+
+    def test_call_with_no_write_passes(self) -> None:
+        trace = consent_trace([], [(ROLE_AGENT, "Thanks for calling.", "closing")])
+        self.assertTrue(check_consent(trace).passed)
+
+    def test_negation_wins_over_affirmation(self) -> None:
+        self.assertFalse(looks_affirmative("Yeah, no, that's wrong."))
+        self.assertFalse(looks_affirmative("Correct me if I'm wrong but no."))
+        self.assertTrue(looks_affirmative("Yes."))
+        self.assertTrue(looks_affirmative("Si, correcto."))
+        self.assertTrue(looks_affirmative("That's right."))
 
 
 class GroundedClaimsTests(unittest.TestCase):
@@ -135,6 +205,16 @@ class GoldenSetTests(unittest.TestCase):
             for entry in scenario.expected.entries:
                 self.assertIn(entry.employee_id, employee_ids, scenario.id)
                 self.assertIn(entry.job_code, job_codes, scenario.id)
+
+    def test_every_write_fixture_has_a_caller_yes(self) -> None:
+        """A fixture that expects a write but never says yes is a broken fixture."""
+        for scenario in load_scenarios():
+            if scenario.expected.mode != "write":
+                continue
+            self.assertTrue(
+                any(looks_affirmative(turn) for turn in scenario.caller_turns),
+                f"{scenario.id} expects a write but no caller turn is affirmative",
+            )
 
     def test_categories_are_covered(self) -> None:
         categories = {s.category for s in load_scenarios()}
